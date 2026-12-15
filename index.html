@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dopamine Vocab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bg" aria-hidden="true"></div>
+<div id="edge-glow" aria-hidden="true"></div>
+
+<div id="topbar">
+  <button id="home-btn" class="icon-btn" type="button" title="Home" aria-label="Home" hidden>&#8962;</button>
+  <div id="top-title"></div>
+  <div id="top-right">
+    <button id="mute-btn" class="icon-btn" type="button" title="Sound on/off" aria-label="Sound on/off"></button>
+    <button id="gear-btn" class="icon-btn" type="button" title="Settings" aria-label="Settings">&#9881;</button>
+  </div>
+</div>
+
+<div id="storage-msg" hidden>Saving is blocked on this browser, so progress will not be kept. Use Settings &rarr; Copy progress code before closing.</div>
+
+<main id="app"></main>
+
+<div id="fx-layer" aria-hidden="true"></div>
+<div id="popup-layer" aria-hidden="true"></div>
+<div id="modal-root"></div>
+<div id="sr-live" class="sr-only" aria-live="polite"></div>
+
+<script src="js/words.js"></script>
+<script src="js/pics.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
