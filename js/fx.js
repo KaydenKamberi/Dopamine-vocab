@@ -361,7 +361,15 @@
 
   function burstAt(el, count, colors) { var r = rect(el); burst(r.x, r.y, count, { colors: colors, speed: 220 }); }
 
+  // Remove text overlays when the screen changes, so nothing lingers over new text.
+  function clearOverlays() {
+    var pl = $('popup-layer'); if (pl) pl.innerHTML = '';
+    var rb = document.querySelectorAll('.rankup-back');
+    for (var i = 0; i < rb.length; i++) rb[i].parentNode.removeChild(rb[i]);
+  }
+
   root.FX = {
+    clearOverlays: clearOverlays,
     init: function (getter) { settings = getter; },
     unlockAudio: unlockAudio, applyVolume: applyVolume, play: play,
     burst: burst, burstAt: burstAt, confetti: confetti, flyText: flyText, popup: popup,

@@ -61,6 +61,7 @@
     screen = name;
     closeModal();
     FX.setRainbow(false);
+    FX.clearOverlays();
     app.innerHTML = '';
     $('top-title').textContent = title || 'DOPAMINE VOCAB';
     $('home-btn').hidden = name === 'home';
@@ -86,7 +87,7 @@
   $('home-btn').addEventListener('click', function () { leaveTo(showHome); });
 
   function leaveTo(fn) {
-    if (screen === 'play' && run && !run.finished) {
+    if ((screen === 'play' || screen === 'interstitial') && run && !run.finished) {
       confirmBox('Leave this round?', 'The board resets if you leave. Your XP and miss memory are kept.', 'LEAVE', 'KEEP PLAYING', function () { run = null; fn(); });
     } else fn();
   }
@@ -390,6 +391,7 @@
     });
 
     app.appendChild(h('div', { class: 'play' }, [bankWrap, ui.defs]));
+    if (run.combo >= 15) FX.setRainbow(true);
     updateHud();
     var first = ui.bank.querySelector('.chip');
     if (first) first.focus({ preventScroll: true });
@@ -460,7 +462,6 @@
     run.correct++;
     var golden = Math.random() < 1 / 12;
     var xp = L.matchXp(run.combo, golden);
-    var oldRank = L.rankFor(state.xp).index;
     state.xp += xp;
     run.xpEarned += xp;
     if (r.kind === 'main' && res.clean) L.cleanCorrect(state, w); else L.markOk(state, w);
@@ -476,8 +477,7 @@
     row.setAttribute('aria-label', 'Matched: ' + w + ', ' + dict[w].def);
     FX.correct(slot, run.combo, xp, golden);
     if (run.kind === 'boss' && ui.bossMini) { ui.bossMini.classList.remove('hit'); void ui.bossMini.offsetWidth; ui.bossMini.classList.add('hit'); FX.play('bossHit'); }
-    var newRank = L.rankFor(state.xp);
-    if (newRank.index > oldRank) FX.rankUp(newRank.name);
+    // A rank-up during play is shown on the victory screen, so nothing covers the definitions.
     updateHud();
     say('Correct! ' + w + '.');
 
@@ -528,7 +528,6 @@
   function finishRun() {
     run.finished = true;
     var perfect = !run.mainMissed;
-    var oldRank = L.rankFor(state.xp).index;
     var bonus = L.XP_LIST + (perfect ? L.XP_PERFECT : 0);
     state.xp += bonus;
     run.xpEarned += bonus;
@@ -545,7 +544,7 @@
     var newRank = L.rankFor(state.xp);
     showVictory(perfect, bossDefeatedNow);
     FX.celebrate(perfect || bossDefeatedNow);
-    if (newRank.index > oldRank) setTimeout(function () { FX.rankUp(newRank.name); }, 900);
+    if (newRank.index > run.startRank) setTimeout(function () { if (screen === 'victory') FX.rankUp(newRank.name); }, 1300);
   }
 
   function countUp(el, to, ms) {
