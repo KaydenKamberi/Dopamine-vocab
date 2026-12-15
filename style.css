@@ -185,7 +185,7 @@ body.chill .btn.pulse { animation: none; }
 }
 .card:nth-child(3n+2) { box-shadow: 5px 5px 0 var(--pink); }
 .card:nth-child(3n) { box-shadow: 5px 5px 0 var(--cyan); }
-.card .pic-wrap { display: flex; justify-content: center; background: #0f1024; border: 3px solid var(--ink); border-radius: 10px; padding: 10px; }
+.card .pic-wrap { display: flex; justify-content: center; background: #3a3f6e; border: 3px solid var(--ink); border-radius: 10px; padding: 10px; }
 .card .word { font-family: var(--font-loud); font-size: 30px; letter-spacing: 1px; color: var(--yellow); word-break: break-word; }
 .card .def { font-size: 17px; line-height: 1.35; font-weight: 600; }
 .card .trick { font-size: 15px; line-height: 1.4; color: #cfe9ff; }
@@ -358,7 +358,7 @@ body.chill .big-title.wobble { animation: none; }
 
 /* pictures review page */
 .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; padding: 16px; }
-.gallery .g { background: #0f1024; border: 2px solid #333; border-radius: 8px; padding: 6px; text-align: center; font-size: 12px; }
+.gallery .g { background: #3a3f6e; border: 2px solid #333; border-radius: 8px; padding: 6px; text-align: center; font-size: 12px; }
 
 @media (max-width: 600px) {
   .def-row .slot { width: 130px; font-size: 14px; }
